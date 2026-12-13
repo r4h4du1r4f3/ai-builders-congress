@@ -1,4 +1,8 @@
-/data/
+/data/*
+!/data/models/
+/data/models/*
+!/data/models/det_v2.onnx
+ml/data/models/
 frontend/dist/
 __pycache__/
 *.pyc

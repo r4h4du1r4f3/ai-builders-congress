@@ -19,6 +19,7 @@ import os
 import numpy as np
 from PIL import Image, ImageFilter
 
+from app.config import BASE_DIR, MODEL_DIR
 from app.services import vision
 
 try:  # one name for the model, owned by the training package
@@ -30,8 +31,17 @@ except ImportError:  # pragma: no cover - ml/ ships with the repo
         return default
 MODEL_DOMAIN = ("BDFD9 factory fabric close-ups plus staged knit panels; "
                 "not finished-garment inspection")
-ONNX_PATH = os.environ.get("LOTLINE_ONNX", "data/models/det_v2.onnx")
-CALIBRATION_PATH = os.environ.get("LOTLINE_CALIBRATION", "data/models/calibration_v2.json")
+
+
+def _model_artifact(filename: str) -> str:
+    candidate = os.path.join(MODEL_DIR, filename)
+    if os.path.exists(candidate):
+        return candidate
+    return os.path.join(BASE_DIR, "data", "models", filename)
+
+
+ONNX_PATH = os.environ.get("LOTLINE_ONNX", _model_artifact("det_v2.onnx"))
+CALIBRATION_PATH = os.environ.get("LOTLINE_CALIBRATION", _model_artifact("calibration_v2.json"))
 CLASSES = ["hole", "oil_stain", "needle_line", "dropped_stitch"]
 
 # The recorded operating point is the only default; ml.config owns where it lives.

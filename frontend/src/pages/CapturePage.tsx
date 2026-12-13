@@ -29,6 +29,12 @@ export function CapturePage() {
   const { data, isLoading, error } = useQuery({
     queryKey: ["capture", id],
     queryFn: () => api.get<CaptureData>(`/api/lots/${id}/capture`),
+    refetchInterval: (query) =>
+      query.state.data?.units.some((unit) =>
+        unit.views.some((view) => view.inference_status === "pending"),
+      )
+        ? 2000
+        : false,
   });
   const [garment, setGarment] = useState("");
   const [toast, setToast] = useState("");

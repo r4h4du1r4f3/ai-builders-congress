@@ -29,6 +29,7 @@ export function ReviewPage() {
   const { data, isLoading, error } = useQuery({
     queryKey: ["review", id],
     queryFn: () => api.get<ReviewData>(`/api/review/${id}`),
+    refetchInterval: (query) => (query.state.data?.status === "pending" ? 1000 : false),
   });
   const [toast, setToast] = useState("");
   const [heat, setHeat] = useState(false);

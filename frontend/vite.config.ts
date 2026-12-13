@@ -10,6 +10,13 @@ export default defineConfig({
       "/static": { target: "http://127.0.0.1:8077", changeOrigin: false },
     },
   },
+  preview: {
+    port: 5173,
+    proxy: {
+      "/api": { target: "http://127.0.0.1:8077", changeOrigin: false },
+      "/static": { target: "http://127.0.0.1:8077", changeOrigin: false },
+    },
+  },
   build: {
     outDir: "dist",
     sourcemap: false,
